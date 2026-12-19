@@ -3,6 +3,8 @@
 English CV in XeLaTeX: one column, two pages, built to be read correctly by
 applicant tracking systems (ATS).
 
+**[Download the latest PDF](https://github.com/nimble-123/cv/releases/latest/download/Nils_Lutz_CV.pdf)** · [all releases](https://github.com/nimble-123/cv/releases)
+
 ## Build
 
 Locally (TeX Live with XeLaTeX):
