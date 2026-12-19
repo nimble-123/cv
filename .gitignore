@@ -1,0 +1,15 @@
+# LaTeX build output
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+build/
+# The PDF is built by CI and attached to releases
+*.pdf
+# OS / editor
+.DS_Store
+.vscode/

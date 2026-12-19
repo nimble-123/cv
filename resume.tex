@@ -1,0 +1,209 @@
+% Nils Lutz - CV (English, ATS-friendly, one column)
+% Compile with XeLaTeX or LuaLaTeX (Overleaf: Menu > Compiler > XeLaTeX).
+% Fonts: IBM Plex (SIL Open Font License), bundled in ./fonts.
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,left=15mm,right=15mm,top=14mm,bottom=16mm,footskip=8mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{accsupp}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Fonts ----------
+\setmainfont{IBMPlexSans}[
+  Path=fonts/, Extension=.otf,
+  UprightFont=*-Regular, BoldFont=*-SemiBold, ItalicFont=*-Italic]
+\setmonofont{IBMPlexMono}[
+  Path=fonts/, Extension=.otf,
+  UprightFont=*-Regular, BoldFont=*-Medium]
+\newfontfamily\headfont{IBMPlexSans}[
+  Path=fonts/, Extension=.otf, UprightFont=*-Bold]
+
+% ---------- Colours ----------
+\definecolor{ink}{HTML}{161A1D}
+\definecolor{muted}{HTML}{45505A}
+\definecolor{accent}{HTML}{0F6B63}
+\definecolor{band}{HTML}{13262D}
+\definecolor{bandaccent}{HTML}{6FD8C9}
+\definecolor{bandtext}{HTML}{D5E0E4}
+\color{ink}
+
+% ---------- ATS-friendly text settings ----------
+\hyphenpenalty=10000 \exhyphenpenalty=10000 % no hyphenation: keywords stay whole
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.16}
+\raggedright
+\hypersetup{
+  pdftitle={Nils Lutz - CV},
+  pdfauthor={Nils Lutz},
+  pdfsubject={Lead SAP Developer, SAP Engineering and Architecture},
+  pdfkeywords={SAP, ABAP, ABAP Cloud, RAP, CDS, Clean Core, S/4HANA, OData, Fiori, BTP, CAP, Azure, Claude Code}
+}
+
+% ---------- Footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{muted}Nils Lutz · CV}
+\fancyfoot[R]{\footnotesize\color{muted}Page \thepage\ of \pageref{LastPage}}
+
+% ---------- Building blocks ----------
+% Section heading: the "##" is decoration only (hidden from text extraction).
+\newcommand{\cvsection}[1]{%
+  \par\vspace{9pt}%
+  {\ttfamily\small\color{accent}%
+   \BeginAccSupp{method=plain,ActualText={}}\#\#\ \EndAccSupp{}%
+   \MakeUppercase{#1}}\par\vspace{4pt}}
+
+% \cventry{Title}{Organisation}{Dates}{Location}
+\newcommand{\cventry}[4]{%
+  \par\vspace{7pt}%
+  {\bfseries #1}\hspace{0pt plus 1filll}{\small\color{muted}#3}\par
+  {\color{muted}#2}\hspace{0pt plus 1filll}{\small\color{muted}#4}\par}
+
+% \cvproject{Title}{Dates}{Description}
+\newcommand{\cvproject}[3]{%
+  \par\vspace{7pt}%
+  {\bfseries #1}\hspace{0pt plus 1filll}{\small\color{muted}#2}\par
+  #3\par}
+
+% \cvline{Left}{Right}  (certifications)
+\newcommand{\cvline}[2]{#1\hspace{0pt plus 1filll}{\small\color{muted}#2}\par\vspace{2pt}}
+
+\setlist[itemize]{leftmargin=12pt, itemsep=1.5pt, parsep=0pt, topsep=3pt,
+  label={\color{accent}\textbullet}}
+
+\newcommand{\skillrow}[2]{\textbf{#1} & #2 \\[2pt]}
+
+% ====================================================================
+\begin{document}
+
+% ---------- Page 1 header band ----------
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[band] (current page.north west) rectangle ([yshift=-39mm]current page.north east);
+  \node[anchor=south west, inner sep=0pt, text width=110mm, align=left]
+    at ([xshift=15mm, yshift=-33mm]current page.north west) {%
+      {\headfont\fontsize{26}{30}\selectfont\color{white}Nils Lutz}\\[5pt]
+      {\ttfamily\small\color{bandaccent}Lead SAP Developer / SAP Engineering \& Architecture}};
+  \node[anchor=south east, inner sep=0pt, align=right]
+    at ([xshift=-15mm, yshift=-33mm]current page.north east) {%
+      \ttfamily\footnotesize\color{bandtext}%
+      \begin{tabular}{@{}r@{}}
+        Oldenburg, Germany\\
+        +49 173 2528407\\
+        \href{mailto:info@nilslutz.de}{info@nilslutz.de}\\
+        \href{https://linkedin.com/in/nils.lutz}{linkedin.com/in/nils.lutz}\\
+        \href{https://github.com/nimble-123}{github.com/nimble-123}
+      \end{tabular}};
+\end{tikzpicture}
+\vspace*{26mm}
+
+\cvsection{Summary}
+Lead SAP Developer with 11 years of SAP development and architecture in the energy sector.
+Currently modernising a grid operator's SAP landscape towards Clean Core and ABAP Cloud, with
+API-first design, Git-based engineering standards and AI-assisted development using Claude Code.
+Looking to take the next step into an SAP Solution Architect role.
+
+\cvsection{Skills}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{41mm}@{}>{\raggedright\arraybackslash}p{\dimexpr\textwidth-41mm\relax}@{}}
+\skillrow{SAP}{ABAP, ABAP Cloud, RAP, CDS, Clean Core, S/4HANA, Gateway / OData V2 \& V4, Fiori Elements / SAPUI5, HANA, BTP, CAP}
+\skillrow{Architecture \& quality}{Clean Architecture, Clean ABAP, ADRs, arc42, OpenAPI, ATC, abaplint, ABAP Unit}
+\skillrow{DevOps \& cloud}{Git, abapGit, Azure DevOps, Azure API Management, Terraform, Docker}
+\skillrow{AI engineering}{Claude Code (plugins, skills, agents), MCP servers, LLM code review, GitHub Copilot}
+\skillrow{Programming}{ABAP, Rust, JavaScript / TypeScript, Node.js, Python, SQL, React}
+\skillrow{Languages}{German (native), English (fluent)}
+\end{tabular}
+
+\cvsection{Experience}
+\vspace{-7pt}
+\cventry{Lead SAP Developer}{Netze BW GmbH (EnBW Group)}{08/2023 – Present}{Remote (office: Karlsruhe, Germany)}
+\begin{itemize}
+  \item Technical lead (non-disciplinary) of an SAP team of 4 internal and 1–2 external developers for the grid construction and maintenance landscape
+  \item Own software architecture, technology portfolio and development guidelines; application owner for about 9 SAP applications; technical interviewer in hiring
+  \item Drive the Clean Core transformation of legacy applications towards ABAP Cloud
+  \item Introduced Git-based engineering: one branch model across 22 ABAP repositories, pull-request reviews with AI pre-check and four-eyes principle, ADRs in all led repositories
+  \item Pioneered AI-assisted ABAP development with Claude Code and coached the team; maintainer of the group-wide SAP developer guide (44 releases)
+\end{itemize}
+
+\cventry{Senior Software Engineer \& SAP Consultant}{Business Technology Consulting AG}{04/2020 – 07/2023}{Oldenburg, Germany}
+\begin{itemize}
+  \item Consultant and solution architect for S/4HANA Cloud and On-Premise projects in energy
+  \item Built SAP Fiori/UI5 and CAP applications on SAP BTP for cloud and on-premise landscapes
+  \item Ran Fiori trainings and workshops for key users and developers
+\end{itemize}
+
+\cventry{Co-Founder \& SAP Consultant}{ZEIT GmbH \& Co. KG}{2016 – 2020}{Oldenburg, Germany}
+\begin{itemize}
+  \item Co-founded the company with a fellow student and a professor; grew it to 12 employees
+  \item SAP consulting and Fiori/UI5 development for clients in wind energy and food production
+\end{itemize}
+
+\cventry{SAP Consultant (Freelance)}{Self-employed}{2015 – 2016}{Oldenburg, Germany}
+\begin{itemize}
+  \item Built a digital twin of a wind farm with Microsoft HoloLens
+\end{itemize}
+
+% ====================================================================
+\newpage
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[band] (current page.north west) rectangle ([yshift=-15mm]current page.north east);
+  \node[anchor=base west, inner sep=0pt]
+    at ([xshift=15mm, yshift=-9.5mm]current page.north west)
+    {\headfont\large\color{white}Nils Lutz};
+  \node[anchor=base east, inner sep=0pt]
+    at ([xshift=-15mm, yshift=-9.5mm]current page.north east)
+    {\ttfamily\footnotesize\color{bandaccent}Lead SAP Developer / SAP Engineering \& Architecture};
+\end{tikzpicture}
+\vspace*{2mm}
+
+\cvsection{Selected projects}
+\vspace{-7pt}
+\cvproject{Greenfield Clean Core application for grid maintenance · Netze BW}{11/2025 – Present}
+{Lead developer and architect of an ABAP Cloud / RAP / Fiori Elements application to replace a legacy system. Concept from 11/2025, build since 11/2026, in active development: 226 traceable requirements, about 400 merged pull requests, 52 ADRs, Clean Core level A.}
+
+\cvproject{AI-assisted ABAP development: team toolkit and group-wide platform}{08/2026 – Present}
+{Initiator, architect and main author. Built a Claude Code toolkit for the team (14 releases in 14 weeks) with an AI-reviewed pull-request pipeline, then grew it into one phase-gated, multi-vendor agent platform (Claude Code, GitHub Copilot, MCP) for all SAP system lines of the group's developer guild: guild standards for Clean ABAP, Clean Core, RAP/CDS, testing and security in one place, 88 merged pull requests in 4 milestones, automated LLM evals in CI and hardened guardrails after a security review.}
+
+\cvproject{Clean Core assessment and legacy cleanup · Netze BW}{12/2025 – Present}
+{Assessed about 1 million lines of ABAP in 19 repositories for the modernisation roadmap; removed 843 legacy objects with zero broken usages in an AI-assisted cleanup.}
+
+\cvproject{API platform and gateway migration · Netze BW}{12/2023 – Present}
+{Backend lead for SAP OData APIs serving portal, mobile and middleware consumers; migrated the API layer to Azure API Management with Terraform and added nightly contract tests against OpenAPI.}
+
+\cvproject{SAP S/4HANA Public Cloud implementation · Fibre broadband provider}{2023}
+{Technical consultant and solution architect: defined the system architecture and led the technical implementation.}
+
+\cvproject{SAP S/4HANA On-Premise transformation · Transmission system operator}{2022}
+{Owned the authorisation concept: analysed existing roles and implemented a new role model for S/4HANA.}
+
+\cvsection{Education}
+\vspace{-7pt}
+\cventry{M.Sc. Business Information Systems}{Carl von Ossietzky University of Oldenburg}{2015 – 2020}{}
+Thesis: Batch traceability in the meat processing industry, concept and prototype of a blockchain solution\par
+
+\cventry{B.Sc. Business Information Systems}{Jade University of Applied Sciences, Wilhelmshaven}{2011 – 2015}{}
+Thesis: Prototype SAPUI5 application and analysis of efficient UI object use. Research project on a smart grid control centre for demand-driven home automation\par
+
+\cvsection{Certifications}
+\cvline{SAP Certified Development Associate – SAP Extension Suite}{2022}
+\cvline{SAP Solution Skills: Extension Suite Expert, Integration Suite Expert}{2021}
+\cvline{SAP HANA Implementation and Modelling (HA300)}{2016}
+
+\cvsection{Open source}
+\begin{itemize}
+  \item \textbf{kirigami} (\href{https://github.com/nimble-123/kirigami}{\color{accent}github.com/nimble-123/kirigami}): ABAP and CDS linter in Rust modelled on abaplint; 254 rules, safe auto-fixes, VS Code, LSP and MCP integration, 517,000 lines in about 0.7 s
+  \item \textbf{origami} (\href{https://github.com/nimble-123/origami}{\color{accent}github.com/nimble-123/origami}): ABAP and CDS formatter in Rust that changes layout only, verifies its output token by token and explains every line break
+  \item \textbf{CAPture Time} (\href{https://github.com/nimble-123/cap-fiori-timetracking}{\color{accent}github.com/nimble-123/cap-fiori-timetracking}): SAP CAP reference app with TypeScript backend, Fiori Elements UI and BTP deployment; Clean Architecture, arc42, ADRs
+  \item \textbf{skills-hub} (\href{https://github.com/nimble-123/skills-hub}{\color{accent}github.com/nimble-123/skills-hub}): one Rust library for the skills, agents and rules of all AI coding tools
+\end{itemize}
+
+\cvsection{Interests}
+Hiking, astronomy, drones, fitness, reading
+
+\end{document}

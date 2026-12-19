@@ -1,0 +1,51 @@
+name: Build CV
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compile with XeLaTeX
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: resume.tex
+          latexmk_use_xelatex: true
+
+      - name: Check page count
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          pages=$(pdfinfo resume.pdf | awk '/^Pages:/ {print $2}')
+          echo "Pages: $pages"
+          test "$pages" -le 2 || { echo "::error::CV has $pages pages, expected at most 2"; exit 1; }
+          mv resume.pdf Nils_Lutz_CV.pdf
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Nils_Lutz_CV
+          path: Nils_Lutz_CV.pdf
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: Nils_Lutz_CV
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: Nils_Lutz_CV.pdf
+          generate_release_notes: true
